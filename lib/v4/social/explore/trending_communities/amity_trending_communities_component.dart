@@ -29,10 +29,13 @@ class AmityTrendingCommunitiesComponent extends NewBaseComponent {
   @override
   Widget buildComponent(BuildContext context) {
     return BlocProvider(
-      create: (context) => TrendingCommunitiesCubit(refreshController)
-        ..loadTrendingCommunities(),
+      create: (context) =>
+          TrendingCommunitiesCubit(refreshController)
+            ..loadTrendingCommunities(),
       child: AmityTrendingCommunitiesView(
-          theme: theme, onStateChanged: onStateChanged),
+        theme: theme,
+        onStateChanged: onStateChanged,
+      ),
     );
   }
 }
@@ -52,7 +55,8 @@ class AmityTrendingCommunitiesView extends StatelessWidget {
     return BlocConsumer<TrendingCommunitiesCubit, CommunityState>(
       listener: (context, state) {
         onStateChanged(
-            context.read<TrendingCommunitiesCubit>().getCurrentState());
+          context.read<TrendingCommunitiesCubit>().getCurrentState(),
+        );
       },
       builder: (context, state) {
         if (state.isLoading) {
@@ -81,29 +85,33 @@ class AmityTrendingCommunitiesView extends StatelessWidget {
                   theme: theme,
                   community: entry.value,
                   onTap: () {
-                    Navigator.of(context).push(MaterialPageRoute(
-                      builder: (context) => AmityCommunityProfilePage(
-                        communityId: entry.value.communityId!,
-                      ),
-                    )).then((_) {
-                      context
-                          .read<TrendingCommunitiesCubit>()
-                          .refreshController
-                          ?.notifyRefresh();
-                    });
+                    Navigator.of(context)
+                        .push(
+                          MaterialPageRoute(
+                            builder: (context) => AmityCommunityProfilePage(
+                              communityId: entry.value.communityId!,
+                            ),
+                          ),
+                        )
+                        .then((_) {
+                          context
+                              .read<TrendingCommunitiesCubit>()
+                              .refreshController
+                              ?.notifyRefresh();
+                        });
                   },
                   onJoinTap: () {
                     if (entry.value.isJoined == true) {
-                      context
-                          .read<TrendingCommunitiesCubit>()
-                          .leaveCommunity(entry.value.communityId!);
+                      context.read<TrendingCommunitiesCubit>().leaveCommunity(
+                        entry.value.communityId!,
+                      );
                     } else {
-                      context
-                          .read<TrendingCommunitiesCubit>()
-                          .joinCommunity(entry.value.communityId!);
+                      context.read<TrendingCommunitiesCubit>().joinCommunity(
+                        entry.value.communityId!,
+                      );
                     }
                   },
-                )
+                ),
             ],
           ),
         );
@@ -148,17 +156,18 @@ class AmityJoinCommunityView extends StatelessWidget {
                     height: 80,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(
-                        width: 80,
-                        height: 80,
-                        color: theme.baseColorShade3,
-                        child: Center(
-                          child: SvgPicture.asset(
-                            'assets/Icons/amity_ic_default_community_avatar.svg',
-                            width: 24,
-                            height: 18,
-                            package: 'amity_uikit_beta_service',
-                          ),
-                        )),
+                      width: 80,
+                      height: 80,
+                      color: theme.baseColorShade3,
+                      child: Center(
+                        child: SvgPicture.asset(
+                          'assets/Icons/amity_ic_default_community_avatar.svg',
+                          width: 24,
+                          height: 18,
+                          package: 'amity_uikit_beta_service',
+                        ),
+                      ),
+                    ),
                   ),
                 ),
                 Container(
@@ -177,11 +186,12 @@ class AmityJoinCommunityView extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                    padding: const EdgeInsets.only(left: 8, bottom: 6),
-                    child: Text(
-                      '0${index + 1}',
-                      style: AmityTextStyle.bodyBold(Colors.white),
-                    )),
+                  padding: const EdgeInsets.only(left: 8, bottom: 6),
+                  child: Text(
+                    '0${index + 1}',
+                    style: AmityTextStyle.bodyBold(Colors.white),
+                  ),
+                ),
               ],
             ),
             const SizedBox(width: 12),
@@ -260,7 +270,7 @@ class AmityJoinCommunityView extends StatelessWidget {
                   ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),

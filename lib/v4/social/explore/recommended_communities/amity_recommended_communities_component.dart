@@ -28,12 +28,14 @@ class AmityRecommendedCommunitiesComponent extends NewBaseComponent {
   @override
   Widget buildComponent(BuildContext context) {
     return BlocProvider(
-      create: (context) => RecommendedCommunitiesCubit(refreshController)
-        ..loadRecommendedCommunities(),
+      create: (context) =>
+          RecommendedCommunitiesCubit(refreshController)
+            ..loadRecommendedCommunities(),
       child: BlocConsumer<RecommendedCommunitiesCubit, CommunityState>(
         listener: (context, state) {
           onStateChanged(
-              context.read<RecommendedCommunitiesCubit>().getCurrentState());
+            context.read<RecommendedCommunitiesCubit>().getCurrentState(),
+          );
         },
         builder: (context, state) {
           if (state.isLoading) {
@@ -51,8 +53,10 @@ class AmityRecommendedCommunitiesComponent extends NewBaseComponent {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(left: 16, bottom: 16),
-                  child: Text(context.l10n.community_recommended_for_you,
-                      style: AmityTextStyle.titleBold(theme.baseColor)),
+                  child: Text(
+                    context.l10n.community_recommended_for_you,
+                    style: AmityTextStyle.titleBold(theme.baseColor),
+                  ),
                 ),
                 SizedBox(
                   height: 219,
@@ -62,15 +66,17 @@ class AmityRecommendedCommunitiesComponent extends NewBaseComponent {
                     itemCount: state.communities.length,
                     itemBuilder: (context, index) =>
                         AmityRecommendedCommunityCard(
-                      theme: theme,
-                      community: state.communities[index],
-                      refreshController: context
-                          .read<RecommendedCommunitiesCubit>()
-                          .refreshController,
-                      onJoinTap: () => context
-                          .read<RecommendedCommunitiesCubit>()
-                          .joinCommunity(state.communities[index].communityId!),
-                    ),
+                          theme: theme,
+                          community: state.communities[index],
+                          refreshController: context
+                              .read<RecommendedCommunitiesCubit>()
+                              .refreshController,
+                          onJoinTap: () => context
+                              .read<RecommendedCommunitiesCubit>()
+                              .joinCommunity(
+                                state.communities[index].communityId!,
+                              ),
+                        ),
                   ),
                 ),
               ],
@@ -104,10 +110,13 @@ class AmityRecommendedCommunityCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => AmityCommunityProfilePage(
-                    communityId: community.communityId ?? ''))).then((_) {
+          context,
+          MaterialPageRoute(
+            builder: (context) => AmityCommunityProfilePage(
+              communityId: community.communityId ?? '',
+            ),
+          ),
+        ).then((_) {
           refreshController?.notifyRefresh();
         });
       },
@@ -184,8 +193,9 @@ class AmityRecommendedCommunityCard extends StatelessWidget {
                           children: [
                             if (hasCategories)
                               ConstrainedBox(
-                                constraints:
-                                    const BoxConstraints(maxWidth: 180),
+                                constraints: const BoxConstraints(
+                                  maxWidth: 180,
+                                ),
                                 child: Padding(
                                   padding: const EdgeInsets.only(bottom: 6),
                                   child: AmityCommunityCategoryView(
@@ -197,7 +207,9 @@ class AmityRecommendedCommunityCard extends StatelessWidget {
                               ),
                             Text(
                               '${(community.membersCount ?? 0).formattedCompactString()} ${context.l10n.profile_members_count(community.membersCount ?? 0)}',
-                              style: AmityTextStyle.caption(theme.baseColorShade1),
+                              style: AmityTextStyle.caption(
+                                theme.baseColorShade1,
+                              ),
                             ),
                           ],
                         ),
@@ -212,7 +224,7 @@ class AmityRecommendedCommunityCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
@@ -227,9 +239,11 @@ class AmityRecommendedCommunityAvatarView extends StatelessWidget {
   final AmityImage? image;
   final AmityThemeColor theme;
 
-  const AmityRecommendedCommunityAvatarView(
-      {Key? key, this.image, required this.theme})
-      : super(key: key);
+  const AmityRecommendedCommunityAvatarView({
+    Key? key,
+    this.image,
+    required this.theme,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -304,9 +318,9 @@ class AmityCommunityJoinButton extends StatelessWidget {
         ? BoxDecoration(
             borderRadius: BorderRadius.circular(6),
             border: Border.all(
-                color: theme.baseColorShade3, // Border color
-                width: 1.0 // Border width
-                ),
+              color: theme.baseColorShade3, // Border color
+              width: 1.0, // Border width
+            ),
           )
         : BoxDecoration(
             color: theme.primaryColor,
@@ -322,7 +336,13 @@ class AmityCommunityJoinButton extends StatelessWidget {
 
   Widget _getButtonLabel(BuildContext context) {
     return community.isJoined ?? false
-        ? Text(context.l10n.community_joined, style: AmityTextStyle.captionBold(theme.baseColor))
-        : Text(context.l10n.community_join, style: AmityTextStyle.captionBold(Colors.white));
+        ? Text(
+            context.l10n.community_joined,
+            style: AmityTextStyle.captionBold(theme.baseColor),
+          )
+        : Text(
+            context.l10n.community_join,
+            style: AmityTextStyle.captionBold(Colors.white),
+          );
   }
 }
